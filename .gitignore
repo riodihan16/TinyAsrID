@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# TinyType .gitignore
+# Commit source, tests, docs and the prebuilt TinyASR static library.
+# Do not commit build output, downloaded models, dependencies or local data.
+# ---------------------------------------------------------------------------
+
+# Build output (Wails writes build/bin/TinyType.exe; scripts copy models there)
+/build/bin/
+/build/linux/
+/build/darwin/
+/release/
+/TinyType.exe
+/TinyType-test.exe
+*.exe
+*.test
+*.out
+*.dll
+*.pdb
+
+# TinyASR source checkout metadata / Rust build cache
+# (third_party/tinyasr/prebuilt/windows-x64/libtinyasr.a IS tracked)
+/third_party/tinyasr/target/
+/third_party/tinyasr/.git/
+
+# Frontend dependencies and generated output
+/frontend/node_modules/
+/frontend/wailsjs/
+/frontend/package.json.md5
+/frontend/dist/
+/frontend/.vite/
+/frontend/coverage/
+
+# Model downloads are large and fetched on first run or by scripts/fetch-models.ps1
+/models/*.gz
+/models/*.part
+/models/*.tmp
+/models/id-ms.tzf
+/models/silero_vad.onnx
+/models/tinypar.tpar
+/models/tinylid.bin
+
+# Local application data, if someone runs TinyType with a working directory here
+/config.json
+/history.json
+/logs/
+*.log
+
+# Test audio source cache (the 16 kHz WAV used by tests is tracked)
+/testdata/*.mp3
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
